@@ -1,22 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Deploying On-premises Active Directory in Azure</title>
-</head>
-<body>
-
 <p align="center">
   <img src="https://i.imgur.com/pU5A58S.png" alt="Microsoft Active Directory Logo"/>
 </p>
 
 <h1>On-premises Active Directory Deployed in the Cloud (Azure)</h1>
 This tutorial outlines the implementation and configuration of on-premises Active Directory within Azure Virtual Machines.<br/>
-
-<h2>Video Demonstration</h2>
-<ul>
-  <li><strong>[YouTube: How to Deploy on-premises Active Directory within Azure Compute](https://www.youtube.com)</strong></li>
-</ul>
 
 <h2>Environments and Technologies Used</h2>
 <ul>
@@ -46,9 +33,6 @@ This tutorial outlines the implementation and configuration of on-premises Activ
 <h3>🛠️ Part 1 - Initial Setup and Domain Configuration</h3>
 
 <p>
-<img src="https://i.imgur.com/DJmEXEB.png" height="80%" width="80%" alt="Deployment Steps"/>
-</p>
-<p>
 <strong>Step 1: Provision Resources in Azure</strong><br/>
 - Create a Resource Group: <code>Active-Directory-RG</code><br/>
 - Create a Virtual Network: <code>Active-Directory-VNET</code><br/>
@@ -58,7 +42,7 @@ This tutorial outlines the implementation and configuration of on-premises Activ
 <p>
 <strong>Step 2: Setup DC-1 (Domain Controller)</strong><br/>
 - Create a Windows Server 2022 VM named <code>DC-1</code><br/>
-- Username: <code>labuser</code> | Password: <code>Cyberlab123!</code><br/>
+- Username: <code>labuser</code> | Password: a strong lab password (not shown)<br/>
 - Assign a static private IP<br/>
 - Disable Windows Firewall via <code>wf.msc</code> for testing<br/>
 </p>
@@ -76,14 +60,14 @@ This tutorial outlines the implementation and configuration of on-premises Activ
 <strong>Step 4: Install and Promote Active Directory</strong><br/>
 - On DC-1: Open Server Manager → Add Roles and Features → Active Directory Domain Services<br/>
 - Promote DC-1 to domain controller → New forest: <code>mydomain.com</code><br/>
-- Use password <code>Password1</code> during setup<br/>
+- Set a strong Directory Services Restore Mode (DSRM) password during setup<br/>
 - Restart and log in as: <code>mydomain.com\labuser</code><br/>
 </p>
 
 <p>
 <strong>Step 5: Create Admin User</strong><br/>
 - In ADUC: Create OUs: <code>_EMPLOYEES</code> and <code>_ADMINS</code><br/>
-- Create user <code>jane_admin</code> (Jane Doe), password: <code>Cyberlab123!</code><br/>
+- Create user <code>jane_admin</code> (Jane Doe), with a strong password (not shown)<br/>
 - Add to <code>Domain Admins</code> group<br/>
 - Log in as <code>mydomain.com\jane_admin</code> and use this from now on<br/>
 </p>
@@ -100,9 +84,6 @@ This tutorial outlines the implementation and configuration of on-premises Activ
 <!-- PART 2 -->
 <h3>🧑‍💼 Part 2 - Remote Desktop and Domain User Access</h3>
 
-<p>
-<img src="https://i.imgur.com/DJmEXEB.png" height="80%" width="80%" alt="Deployment Steps"/>
-</p>
 <p>
 <strong>Step 1: Allow RDP for Domain Users</strong><br/>
 - Log into Client-1 as <code>mydomain.com\jane_admin</code><br/>
@@ -124,6 +105,3 @@ This tutorial outlines the implementation and configuration of on-premises Activ
 </p>
 
 <p><strong>⚠️ Reminder:</strong> Do not delete the VMs after the lab. If finished, stop them from the Azure Portal to save costs.</p>
-
-</body>
-</html>
